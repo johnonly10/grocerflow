@@ -1,0 +1,324 @@
+/* Signed-in layout: a white menu that becomes an offcanvas below the lg breakpoint. */
+.gf-shell {
+    min-height: 100dvh;
+}
+
+.gf-sidebar {
+    --bs-offcanvas-width: 284px;
+    --bs-offcanvas-bg: var(--gf-surface);
+    background: var(--gf-surface);
+    scrollbar-color: #cbd5e1 transparent;
+    scrollbar-width: thin;
+}
+
+@media (min-width: 992px) {
+    .gf-shell {
+        display: grid;
+        grid-template-columns: var(--gf-sidebar-width) minmax(0, 1fr);
+    }
+
+    .gf-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        overflow-y: auto;
+        border-right: 1px solid var(--gf-border);
+        /* Bootstrap makes .offcanvas-lg transparent from this width, also with !important. */
+        background-color: var(--gf-surface) !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .gf-sidebar {
+        overflow-y: auto;
+    }
+}
+
+/* Opening the menu moves the focus to the panel itself, which needs no outline. */
+.gf-sidebar:focus-visible {
+    outline: 0;
+}
+
+/* Stays in view while a long menu scrolls. */
+.gf-sidebar-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--gf-topbar-height);
+    padding-inline: 1.15rem;
+    background: var(--gf-surface);
+}
+
+.gf-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--gf-primary-dark);
+    font-size: 1.15rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+.gf-brand:hover {
+    color: var(--gf-primary);
+}
+
+.gf-brand .bi {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--gf-radius-sm);
+    background: var(--gf-primary);
+    color: #fff;
+    font-size: 1.05rem;
+}
+
+.gf-nav {
+    padding: 0.25rem 0.75rem 1.5rem;
+}
+
+.gf-nav .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 38px;
+    padding: 0.4rem 0.65rem;
+    border-radius: var(--gf-radius-sm);
+    color: var(--gf-neutral-dark);
+    font-size: 0.95rem;
+    transition: background-color var(--gf-transition), color var(--gf-transition);
+}
+
+.gf-nav .nav-link .bi {
+    color: var(--gf-text-muted);
+    font-size: 1.05rem;
+    transition: color var(--gf-transition);
+}
+
+.gf-nav .nav-link:hover {
+    background: var(--gf-neutral-soft);
+    color: var(--gf-text);
+}
+
+.gf-nav .nav-link.active {
+    background: var(--gf-primary-soft);
+    color: var(--gf-primary-dark);
+    font-weight: 600;
+}
+
+.gf-nav .nav-link.active .bi {
+    color: var(--gf-primary);
+}
+
+.gf-nav-heading {
+    padding: 1.1rem 0.65rem 0.2rem;
+    color: var(--gf-text-muted);
+    font-size: 0.8rem;
+}
+
+@media (pointer: coarse) {
+    .gf-nav .nav-link {
+        min-height: 44px;
+    }
+}
+
+/* Lets a Super Admin switch between the three areas. */
+.gf-areas {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 0.2rem;
+    margin: 0.25rem 0.75rem 0.5rem;
+    padding: 0.2rem;
+    border-radius: 8px;
+    background: var(--gf-neutral-soft);
+}
+
+.gf-areas a {
+    padding: 0.35rem 0.25rem;
+    border-radius: var(--gf-radius-sm);
+    color: var(--gf-neutral-dark);
+    font-size: 0.9rem;
+    text-align: center;
+    text-decoration: none;
+    transition: color var(--gf-transition);
+}
+
+.gf-areas a:hover {
+    color: var(--gf-primary-dark);
+}
+
+.gf-areas a[aria-current] {
+    background: var(--gf-surface);
+    box-shadow: var(--gf-shadow-sm);
+    color: var(--gf-primary-dark);
+    font-weight: 600;
+}
+
+.gf-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    min-height: var(--gf-topbar-height);
+    background: var(--gf-surface);
+    border-bottom: 1px solid var(--gf-border);
+}
+
+/* Where you are: the area, then the page. */
+.gf-location {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--gf-text-muted);
+    font-size: 0.925rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gf-location strong {
+    color: var(--gf-text);
+    font-weight: 500;
+}
+
+.gf-main {
+    max-width: 1360px;
+    padding: 1.75rem clamp(1rem, 2.5vw, 2rem) 3rem;
+}
+
+/* Bootstrap positions a badge in a button itself, so this needs both classes. */
+.btn .gf-bell-count {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    min-width: 1.15rem;
+    padding: 0.2rem 0.3rem;
+    border: 2px solid var(--gf-surface);
+    background: var(--gf-danger);
+    color: #fff;
+    font-size: 0.7rem;
+}
+
+.gf-avatar {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--gf-primary-soft);
+    color: var(--gf-primary-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Areas with few pages keep them in reach of the thumb on a phone. */
+.gf-tabs {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1020;
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--gf-surface);
+    border-top: 1px solid var(--gf-border);
+}
+
+.gf-tabs a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0.45rem 0.25rem;
+    color: var(--gf-text-muted);
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+.gf-tabs .bi {
+    padding: 0.05rem 1rem;
+    border-radius: 999px;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.gf-tabs a[aria-current] {
+    color: var(--gf-primary-dark);
+    font-weight: 600;
+}
+
+.gf-tabs a[aria-current] .bi {
+    background: var(--gf-primary-soft);
+    color: var(--gf-primary);
+}
+
+@media (min-width: 992px) {
+    .gf-tabs {
+        display: none;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .gf-has-tabs .gf-main {
+        padding-bottom: 6.5rem;
+    }
+}
+
+/* Sign-in pages: what the store offers beside the form. */
+.gf-auth {
+    display: grid;
+    min-height: 100dvh;
+}
+
+.gf-auth-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+    padding: 2rem 1.25rem;
+}
+
+.gf-auth-about {
+    display: none;
+}
+
+@media (min-width: 992px) {
+    .gf-auth {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .gf-auth-about {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 3rem clamp(2.5rem, 5vw, 5rem);
+        background: var(--gf-primary-dark);
+        color: #dcfce7;
+    }
+}
+
+.gf-auth-about p {
+    color: #fff;
+    font-size: 1.9rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.gf-auth-about li {
+    display: flex;
+    gap: 0.85rem;
+    padding-block: 0.8rem;
+    border-top: 1px solid rgba(220, 252, 231, 0.18);
+}
+
+.gf-auth-about .bi {
+    color: #6ee7b7;
+}

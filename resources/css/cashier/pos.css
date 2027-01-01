@@ -1,0 +1,185 @@
+.gf-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.75rem;
+}
+
+.gf-product-grid .gf-skeleton {
+    height: 116px;
+}
+
+.gf-product {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-height: 116px;
+    padding: 0.85rem;
+    border: 1px solid var(--gf-border);
+    border-radius: var(--gf-radius-md);
+    background: var(--gf-surface);
+    text-align: left;
+    transition: border-color var(--gf-transition), background-color var(--gf-transition);
+}
+
+.gf-product:hover:not(:disabled) {
+    border-color: var(--gf-primary);
+    background: var(--gf-primary-pale);
+}
+
+.gf-product:active:not(:disabled) {
+    border-color: var(--gf-primary-dark);
+    background: var(--gf-primary-soft);
+}
+
+.gf-product:disabled {
+    background: transparent;
+    color: var(--gf-text-muted);
+}
+
+.gf-product:disabled .gf-price {
+    color: inherit;
+}
+
+.gf-product strong {
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.gf-product .gf-price {
+    margin-top: auto;
+    color: var(--gf-primary-dark);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Name and amount on the first row, price and controls on the second. */
+.gf-cart-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.15rem 0.5rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--gf-border);
+}
+
+.gf-cart-line > :nth-child(2) {
+    grid-column: 2 / -1;
+}
+
+.gf-stepper {
+    display: flex;
+}
+
+.gf-stepper .btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    font-size: 1.25rem;
+}
+
+.gf-stepper input {
+    width: 3.75rem;
+    min-height: 44px;
+    margin: 0 0.25rem;
+    text-align: center;
+    appearance: textfield;
+}
+
+.gf-stepper input::-webkit-inner-spin-button {
+    appearance: none;
+}
+
+.gf-cart-body {
+    padding: 0.25rem 1.25rem;
+}
+
+.gf-cart-pay {
+    padding: 0.9rem 1.25rem 1.25rem;
+    border-top: 1px solid var(--gf-border);
+    border-radius: 0 0 var(--gf-radius-md) var(--gf-radius-md);
+    background: var(--gf-background);
+}
+
+.gf-cart-total {
+    color: var(--gf-primary-dark);
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.gf-change {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.gf-change.is-short {
+    color: var(--bs-danger);
+}
+
+.gf-methods,
+.gf-quick-cash {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 0.5rem;
+}
+
+.gf-methods .btn-check:checked + .btn {
+    border-color: var(--gf-primary);
+    background: var(--gf-primary);
+    color: #fff;
+}
+
+.gf-methods .btn {
+    min-height: 44px;
+}
+
+.gf-quick-cash .btn {
+    min-height: 44px;
+    padding-inline: 0.25rem;
+}
+
+.btn.gf-cart-bar {
+    position: fixed;
+    inset: auto 0.75rem calc(4.6rem + env(safe-area-inset-bottom));
+    z-index: 1010;
+    display: flex;
+    justify-content: space-between;
+    width: auto;
+}
+
+.btn.gf-cart-bar:is([hidden], .is-at-cart) {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    #cart {
+        scroll-margin-top: calc(var(--gf-topbar-height) + 1rem);
+    }
+}
+
+/* The total and the button that completes the sale stay on screen; a long cart scrolls above them. */
+@media (min-width: 992px) {
+    .gf-cart {
+        position: sticky;
+        top: calc(var(--gf-topbar-height) + 1.5rem);
+        max-height: calc(100dvh - var(--gf-topbar-height) - 2.5rem);
+    }
+
+    .gf-cart-body {
+        flex: 1 1 auto;
+        min-height: 7rem;
+        overflow-y: auto;
+    }
+
+    .gf-cart-pay {
+        flex: none;
+    }
+}
+
+[data-pos-discount-error]:empty {
+    display: none;
+}

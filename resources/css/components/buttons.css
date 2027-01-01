@@ -1,0 +1,160 @@
+.btn {
+    --bs-btn-font-weight: 500;
+    --bs-btn-border-radius: var(--gf-radius-sm);
+    --bs-btn-disabled-opacity: 0.55;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: var(--gf-control-height);
+    transition: background-color var(--gf-transition), border-color var(--gf-transition), color var(--gf-transition), box-shadow var(--gf-transition), translate var(--gf-transition);
+}
+
+.btn:active:not(:disabled) {
+    translate: 0 1px;
+}
+
+/* Keyboard focus looks the same on a button as everywhere else. */
+.btn:focus-visible {
+    outline: 2px solid var(--gf-primary);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.btn-sm {
+    min-height: 34px;
+}
+
+@media (pointer: coarse) {
+    .btn-sm {
+        min-height: 44px;
+    }
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--gf-primary);
+    --bs-btn-border-color: var(--gf-primary);
+    --bs-btn-hover-bg: var(--gf-primary-hover);
+    --bs-btn-hover-border-color: var(--gf-primary-hover);
+    --bs-btn-active-bg: var(--gf-primary-dark);
+    --bs-btn-active-border-color: var(--gf-primary-dark);
+    --bs-btn-disabled-bg: var(--gf-primary);
+    --bs-btn-disabled-border-color: var(--gf-primary);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--gf-primary-hover);
+    --bs-btn-bg: var(--gf-surface);
+    --bs-btn-border-color: var(--gf-primary);
+    --bs-btn-hover-color: var(--gf-primary-dark);
+    --bs-btn-hover-bg: var(--gf-primary-soft);
+    --bs-btn-hover-border-color: var(--gf-primary);
+    --bs-btn-active-bg: var(--gf-primary);
+    --bs-btn-active-border-color: var(--gf-primary);
+    --bs-btn-disabled-color: var(--gf-primary-hover);
+    --bs-btn-disabled-border-color: var(--gf-primary);
+}
+
+/* The secondary button: white, with the text in the normal colour. */
+.btn-outline-secondary {
+    --bs-btn-color: var(--gf-text);
+    --bs-btn-bg: var(--gf-surface);
+    --bs-btn-border-color: #cbd5e1;
+    --bs-btn-hover-color: var(--gf-text);
+    --bs-btn-hover-bg: var(--gf-neutral-soft);
+    --bs-btn-hover-border-color: var(--gf-control-border);
+    --bs-btn-active-color: var(--gf-text);
+    --bs-btn-active-bg: var(--gf-border);
+    --bs-btn-active-border-color: var(--gf-control-border);
+    --bs-btn-disabled-color: var(--gf-text);
+    --bs-btn-disabled-border-color: #cbd5e1;
+}
+
+.btn-outline-danger {
+    --bs-btn-color: #b91c1c;
+    --bs-btn-bg: var(--gf-surface);
+    --bs-btn-border-color: #fca5a5;
+    --bs-btn-hover-color: var(--gf-danger-dark);
+    --bs-btn-hover-bg: var(--gf-danger-soft);
+    --bs-btn-hover-border-color: var(--gf-danger);
+    --bs-btn-active-bg: var(--gf-danger);
+    --bs-btn-active-border-color: var(--gf-danger);
+    --bs-btn-disabled-color: #b91c1c;
+    --bs-btn-disabled-border-color: #fca5a5;
+}
+
+.btn-danger {
+    --bs-btn-bg: var(--gf-danger);
+    --bs-btn-border-color: var(--gf-danger);
+    --bs-btn-hover-bg: #b91c1c;
+    --bs-btn-hover-border-color: #b91c1c;
+    --bs-btn-active-bg: var(--gf-danger-dark);
+    --bs-btn-active-border-color: var(--gf-danger-dark);
+}
+
+/* A button with only an icon. It needs an aria-label. */
+.gf-icon-button {
+    --bs-btn-color: var(--gf-neutral-dark);
+    --bs-btn-hover-color: var(--gf-primary-dark);
+    --bs-btn-hover-bg: var(--gf-primary-pale);
+    --bs-btn-active-bg: var(--gf-primary-soft);
+    --bs-btn-padding-x: 0;
+    position: relative;
+    min-width: var(--gf-control-height);
+    font-size: 1.15rem;
+}
+
+/* Set by shared/forms.js while a form is being sent. The label keeps its space, so nothing moves. */
+.btn.is-loading {
+    position: relative;
+    color: transparent;
+}
+
+.btn.is-loading::after {
+    position: absolute;
+    width: 1.1em;
+    height: 1.1em;
+    border: 2px solid currentcolor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    color: var(--gf-primary-dark);
+    content: '';
+    animation: gf-spin 0.7s linear infinite;
+}
+
+.btn-primary.is-loading::after,
+.btn-danger.is-loading::after {
+    color: #fff;
+}
+
+@keyframes gf-spin {
+    to {
+        rotate: 360deg;
+    }
+}
+
+.pagination {
+    --bs-pagination-color: var(--gf-neutral-dark);
+    --bs-pagination-border-color: transparent;
+    --bs-pagination-bg: transparent;
+    --bs-pagination-hover-color: var(--gf-primary-dark);
+    --bs-pagination-hover-bg: var(--gf-primary-soft);
+    --bs-pagination-hover-border-color: transparent;
+    --bs-pagination-focus-color: var(--gf-primary-dark);
+    --bs-pagination-focus-bg: var(--gf-primary-soft);
+    --bs-pagination-active-bg: var(--gf-primary);
+    --bs-pagination-active-border-color: var(--gf-primary);
+    --bs-pagination-disabled-color: #94a3b8;
+    --bs-pagination-disabled-bg: transparent;
+    --bs-pagination-disabled-border-color: transparent;
+    gap: 0.25rem;
+    margin-bottom: 0;
+}
+
+.page-link {
+    display: grid;
+    place-items: center;
+    min-width: var(--gf-control-height);
+    min-height: var(--gf-control-height);
+    border-radius: var(--gf-radius-sm) !important;
+}

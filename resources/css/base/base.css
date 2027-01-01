@@ -1,0 +1,87 @@
+/* --bs-body-bg also colours cards and inputs, so the page background is set here. */
+body {
+    background: var(--gf-background);
+    accent-color: var(--gf-primary);
+    caret-color: var(--gf-primary);
+}
+
+::selection {
+    background: #bbf7d0;
+    color: var(--gf-primary-dark);
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+}
+
+h1 {
+    color: var(--gf-primary-dark);
+    font-size: 1.625rem;
+}
+
+h2 {
+    font-size: 1.0625rem;
+}
+
+a {
+    text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+    outline: 2px solid var(--gf-primary);
+    outline-offset: 2px;
+}
+
+/* Money and counts line up in columns. */
+.gf-number {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.gf-prewrap {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Comfortable widths for a form, a receipt, and running text. */
+.gf-form-width {
+    max-width: 760px;
+}
+
+.gf-receipt-width {
+    max-width: 640px;
+}
+
+/* Pages fade into each other where the browser supports it; the menu stays still because it does not change. */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-group(root) {
+    animation-duration: 0.14s;
+}
+
+@keyframes gf-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

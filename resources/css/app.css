@@ -1,0 +1,12 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.min.css';
+
+@import './base/variables.css';
+@import './base/base.css';
+@import './components/buttons.css';
+@import './components/forms.css';
+@import './components/shell.css';
+@import './components/surfaces.css';
+@import './components/tables.css';
+@import './components/overlays.css';
+@import './components/print.css';

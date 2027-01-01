@@ -1,0 +1,300 @@
+.card {
+    --bs-card-border-color: var(--gf-border);
+    --bs-card-border-radius: var(--gf-radius-md);
+    --bs-card-inner-border-radius: calc(var(--gf-radius-md) - 1px);
+    --bs-card-cap-bg: transparent;
+    --bs-card-cap-padding-x: 1.25rem;
+    --bs-card-cap-padding-y: 0.85rem;
+    --bs-card-spacer-x: 1.25rem;
+    --bs-card-spacer-y: 1.25rem;
+    box-shadow: var(--gf-shadow-sm);
+}
+
+.card-header a {
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.card-header a:hover {
+    text-decoration: underline;
+}
+
+.list-group {
+    --bs-list-group-item-padding-x: 1.25rem;
+    --bs-list-group-item-padding-y: 0.75rem;
+    --bs-list-group-action-hover-bg: var(--gf-primary-pale);
+    --bs-list-group-action-active-bg: var(--gf-primary-soft);
+}
+
+.list-group-item a {
+    text-decoration: none;
+}
+
+.list-group-item a:hover {
+    text-decoration: underline;
+}
+
+.alert {
+    --bs-alert-border-radius: var(--gf-radius-md);
+}
+
+.badge {
+    --bs-badge-font-weight: 500;
+    --bs-badge-font-size: 0.8rem;
+    --bs-badge-padding-x: 0.6em;
+    --bs-badge-padding-y: 0.4em;
+}
+
+/* The dot repeats the colour of a status, so a list can be scanned quickly. */
+.gf-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.gf-status::before {
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 50%;
+    background: currentcolor;
+    content: '';
+}
+
+/* Key figures side by side on one surface, divided by lines. */
+.gf-stats {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 1px;
+    overflow: hidden;
+    background: var(--gf-border);
+}
+
+.gf-stat {
+    padding: 1.1rem 1.25rem;
+    background: var(--gf-surface);
+}
+
+.gf-stat-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gf-text-muted);
+    font-size: 0.9rem;
+}
+
+.gf-stat-label .bi {
+    color: var(--gf-primary);
+}
+
+.gf-stat-value {
+    color: var(--gf-text);
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+}
+
+@media (max-width: 767.98px) {
+    .gf-stats {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-flow: row;
+    }
+
+    .gf-stat {
+        padding: 0.9rem 1rem;
+    }
+
+    .gf-stat:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .gf-stat-value {
+        font-size: 1.3rem;
+    }
+}
+
+.gf-chart {
+    position: relative;
+    height: 280px;
+}
+
+/* Shown until the real content arrives. */
+.gf-skeleton {
+    border-radius: var(--gf-radius-md);
+    background: linear-gradient(90deg, #eef2f6 30%, #f8fafc 50%, #eef2f6 70%) 0 0 / 250% 100%;
+    animation: gf-shimmer 1.3s linear infinite;
+}
+
+@keyframes gf-shimmer {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -25% 0;
+    }
+}
+
+.gf-thumbnail {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--gf-radius-sm);
+    object-fit: contain;
+}
+
+.gf-quantity {
+    width: 6.5rem;
+}
+
+/* Keeps text readable when a table with fields scrolls sideways on a phone. */
+.gf-cell-input {
+    min-width: 7.5rem;
+}
+
+/* Keeps number fields readable when a table scrolls on a phone. */
+.gf-table-input {
+    min-width: 7rem;
+}
+
+/* The few things people open a home page to do: one quiet row under the title. */
+.gf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.gf-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem 0.5rem 0.85rem;
+    border: 1px solid var(--gf-border);
+    border-radius: var(--gf-radius-sm);
+    background: var(--gf-surface);
+    color: var(--gf-text);
+    font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: border-color var(--gf-transition), background-color var(--gf-transition), color var(--gf-transition);
+}
+
+.gf-action:hover {
+    border-color: var(--gf-primary);
+    background: var(--gf-primary-pale);
+    color: var(--gf-primary-dark);
+}
+
+.gf-action .bi {
+    color: var(--gf-primary);
+    font-size: 1.15rem;
+}
+
+@media (max-width: 575.98px) {
+    .gf-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .gf-action {
+        min-height: 56px;
+    }
+
+    .gf-action:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+/* A list where the whole row is the link. */
+.gf-task {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 50px;
+    padding-inline: 1.25rem;
+    border-bottom: 1px solid var(--gf-border);
+    color: var(--gf-text);
+    text-decoration: none;
+    transition: background-color var(--gf-transition);
+}
+
+.gf-task:last-child {
+    border-bottom: 0;
+}
+
+.gf-task:hover {
+    background: var(--gf-primary-pale);
+    color: var(--gf-primary-dark);
+}
+
+/* Good news where a list would otherwise be. */
+.gf-all-clear {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 1rem 1.25rem;
+}
+
+.gf-all-clear .bi {
+    color: var(--gf-accent);
+    font-size: 1.15rem;
+}
+
+.gf-empty {
+    padding: 3rem 1rem;
+    color: var(--gf-text-muted);
+    text-align: center;
+}
+
+.gf-empty > .bi {
+    display: inline-grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 0.75rem;
+    border-radius: 50%;
+    background: var(--gf-primary-soft);
+    color: var(--gf-primary);
+    font-size: 1.4rem;
+}
+
+.gf-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.35rem;
+    padding: 0.25rem 0;
+    font-size: 0.925rem;
+    text-decoration: none;
+}
+
+.gf-back:hover {
+    text-decoration: underline;
+}
+
+.gf-member-card {
+    border-radius: var(--gf-radius-md);
+    background: var(--gf-primary-dark);
+    box-shadow: var(--gf-shadow-md);
+    color: #fff;
+}
+
+.gf-member-card .bi {
+    color: #6ee7b7;
+}
+
+/* Scanners need a white quiet zone around the bars. */
+.gf-barcode {
+    padding: 0.75rem;
+    border-radius: var(--gf-radius-sm);
+    background: #fff;
+    color: var(--gf-text);
+    text-align: center;
+}
+
+.gf-barcode svg {
+    max-width: 100%;
+    height: auto;
+}

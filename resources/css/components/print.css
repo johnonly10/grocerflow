@@ -1,0 +1,32 @@
+@media print {
+    .gf-sidebar,
+    .gf-topbar,
+    .gf-toasts,
+    .gf-tabs,
+    .gf-no-print {
+        display: none !important;
+    }
+
+    .gf-shell {
+        display: block;
+    }
+
+    .gf-main {
+        padding: 0;
+    }
+
+    /* "Print label" on the product page prints only the label. */
+    .gf-printing-label * {
+        visibility: hidden;
+    }
+
+    .gf-printing-label .gf-print-label,
+    .gf-printing-label .gf-print-label * {
+        visibility: visible;
+    }
+
+    .gf-printing-label .gf-print-label {
+        position: fixed;
+        inset: 0 auto auto 0;
+    }
+}

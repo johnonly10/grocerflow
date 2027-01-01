@@ -1,0 +1,90 @@
+/* GrocerFlow tokens, then the Bootstrap variables they drive. */
+:root {
+    --gf-primary: #15803d;
+    --gf-primary-hover: #166534;
+    --gf-primary-dark: #14532d;
+    --gf-accent: #10b981;
+    --gf-primary-soft: #dcfce7;
+    --gf-primary-pale: #f0fdf4;
+    --gf-background: #f8fafc;
+    --gf-surface: #ffffff;
+    --gf-text: #1e293b;
+    --gf-text-muted: #64748b;
+    --gf-border: #e2e8f0;
+    /* Field outlines need a contrast of 3 to 1, which the border grey does not have. */
+    --gf-control-border: #8291a7;
+
+    --gf-danger: #dc2626;
+    --gf-danger-dark: #991b1b;
+    --gf-danger-soft: #fee2e2;
+    --gf-warning: #d97706;
+    --gf-warning-dark: #92400e;
+    --gf-warning-soft: #fef3c7;
+    --gf-info-dark: #155e75;
+    --gf-info-soft: #e0f2fe;
+    --gf-neutral-dark: #475569;
+    --gf-neutral-soft: #f1f5f9;
+
+    --gf-radius-sm: 6px;
+    --gf-radius-md: 10px;
+    --gf-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --gf-shadow-md: 0 10px 28px -8px rgba(15, 23, 42, 0.18);
+
+    --gf-transition: 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    --gf-control-height: 40px;
+    --gf-sidebar-width: 248px;
+    --gf-topbar-height: 60px;
+}
+
+/* Large enough to hit with a finger. */
+@media (pointer: coarse) {
+    :root {
+        --gf-control-height: 44px;
+    }
+}
+
+[data-bs-theme='light'],
+:root {
+    --bs-primary: var(--gf-primary);
+    --bs-primary-rgb: 21, 128, 61;
+    --bs-primary-bg-subtle: var(--gf-primary-soft);
+    --bs-primary-text-emphasis: var(--gf-primary-dark);
+    --bs-success: var(--gf-primary);
+    --bs-success-rgb: 21, 128, 61;
+    --bs-success-bg-subtle: var(--gf-primary-soft);
+    --bs-success-border-subtle: #bbf7d0;
+    --bs-success-text-emphasis: var(--gf-primary-dark);
+    --bs-danger: var(--gf-danger);
+    --bs-danger-rgb: 220, 38, 38;
+    --bs-danger-bg-subtle: var(--gf-danger-soft);
+    --bs-danger-border-subtle: #fecaca;
+    --bs-danger-text-emphasis: var(--gf-danger-dark);
+    --bs-warning: var(--gf-warning);
+    --bs-warning-rgb: 217, 119, 6;
+    --bs-warning-bg-subtle: var(--gf-warning-soft);
+    --bs-warning-border-subtle: #fde68a;
+    --bs-warning-text-emphasis: var(--gf-warning-dark);
+    --bs-info-bg-subtle: var(--gf-info-soft);
+    --bs-info-text-emphasis: var(--gf-info-dark);
+    --bs-secondary: var(--gf-text-muted);
+    --bs-secondary-rgb: 100, 116, 139;
+    --bs-secondary-bg-subtle: var(--gf-neutral-soft);
+    --bs-secondary-text-emphasis: var(--gf-neutral-dark);
+
+    --bs-body-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --bs-body-bg: var(--gf-surface);
+    --bs-body-color: var(--gf-text);
+    --bs-body-color-rgb: 30, 41, 59;
+    --bs-secondary-color: var(--gf-text-muted);
+    --bs-tertiary-bg: var(--gf-background);
+    --bs-border-color: var(--gf-border);
+    --bs-border-radius: var(--gf-radius-sm);
+    --bs-border-radius-sm: var(--gf-radius-sm);
+    --bs-border-radius-lg: var(--gf-radius-md);
+    --bs-link-color: var(--gf-primary-hover);
+    --bs-link-color-rgb: 22, 101, 52;
+    --bs-link-hover-color-rgb: 20, 83, 45;
+    --bs-focus-ring-color: rgba(21, 128, 61, 0.2);
+    --bs-form-invalid-color: var(--gf-danger);
+    --bs-form-invalid-border-color: var(--gf-danger);
+}

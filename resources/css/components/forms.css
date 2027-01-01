@@ -1,0 +1,132 @@
+.form-control:not(.form-control-sm),
+.form-select:not(.form-select-sm) {
+    min-height: var(--gf-control-height);
+}
+
+.form-control,
+.form-select {
+    border-color: var(--gf-control-border);
+    transition: border-color var(--gf-transition), box-shadow var(--gf-transition);
+}
+
+.form-control:hover:not(:disabled, :focus, .is-invalid),
+.form-select:hover:not(:disabled, :focus, .is-invalid) {
+    border-color: var(--gf-text-muted);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+    background-color: var(--gf-neutral-soft);
+    color: var(--gf-neutral-dark);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--gf-primary);
+    box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+}
+
+.form-control.is-invalid:focus {
+    border-color: var(--gf-danger);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+}
+
+.form-control::file-selector-button {
+    background: var(--gf-neutral-soft);
+}
+
+.form-label {
+    margin-bottom: 0.35rem;
+    font-size: 0.925rem;
+    font-weight: 500;
+}
+
+.form-text,
+.invalid-feedback {
+    font-size: 0.85rem;
+}
+
+.form-check-input {
+    width: 1.25em;
+    height: 1.25em;
+    margin-top: 0.125em;
+    border-color: var(--gf-control-border);
+}
+
+.form-switch .form-check-input {
+    width: 2.25em;
+}
+
+.form-check-label {
+    padding-left: 0.25rem;
+}
+
+.form-check-input:checked {
+    background-color: var(--gf-primary);
+    border-color: var(--gf-primary);
+}
+
+@media (pointer: coarse) {
+    .form-control-sm,
+    .form-select-sm {
+        min-height: 44px;
+        font-size: 1rem;
+    }
+}
+
+/* A search field with its icon inside. */
+.gf-search {
+    position: relative;
+    flex: 1 1 260px;
+}
+
+.gf-search .form-control {
+    padding-left: 2.6rem;
+}
+
+.gf-search > .bi {
+    position: absolute;
+    top: 50%;
+    left: 0.9rem;
+    color: var(--gf-text-muted);
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 44px;
+    color: var(--gf-primary-hover);
+    cursor: pointer;
+    font-weight: 500;
+    list-style: none;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: '\f282';
+    font-family: 'bootstrap-icons';
+    font-size: 0.8em;
+    transition: rotate var(--gf-transition);
+}
+
+details[open] > summary::after {
+    rotate: 180deg;
+}
+
+/* Groups of checkboxes side by side; a group never splits. */
+.gf-columns {
+    columns: 3 250px;
+    column-gap: 2rem;
+}
+
+.gf-columns > * {
+    break-inside: avoid;
+}
